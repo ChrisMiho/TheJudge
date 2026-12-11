@@ -6,8 +6,8 @@
 - Autonomous base: `origin/thejudge-auto/scheduled-data-refresh`
 - Worktree: `/Users/chrismiho/Coding/Projects/TheJudge/.worktrees/kickoff-scheduled-data-refresh`
 - Staging: `/Users/chrismiho/Coding/Projects/TheJudge/.worktrees/.graph-intake/graph-20261211-172626/`
-- Current node: `gate-qc`
-- Next action: `/graph-kickoff PRD/work/scheduled-data-refresh/`
+- Current node: `gate-qc` (PASS — parked at `owner-action`)
+- Next action: answer `PRD/work/scheduled-data-refresh/GATE-QUESTIONS.md` in the docs PR, merge it, then `/graph-implement PRD/work/scheduled-data-refresh/`
 
 ## Node ledger
 
@@ -16,10 +16,14 @@
 | 1 | preflight | haiku | ok | `0 → 8` | branch `thejudge-auto/scheduled-data-refresh` pushed from `.worktrees/kickoff-scheduled-data-refresh` at `d17a91fe`; lock `.worktrees/.graph-run.lock` holds this run id; both canaries denied; launch checkout still on `main`, untouched | 2026-12-11 |
 | 2 | shape | sonnet | ok | `0 → 14` | commits `603b39bf` (intake staged verbatim, `cmp` identical to the source brief) and `8fb7f219` (`IDEA.md`, `README.md`, `STATUS.ideation`, board row); two `## Prior run` lines | 2026-12-11 |
 | 3 | define | opus | ok | `0 → 68` | commits `c5a98e82`, `cf8e3840`: `DESIGN-BRIEF.md` (506 lines), `GATE-QUESTIONS.md` with eight verdict slots (REQ-251, REQ-252, REQ-253 new; REQ-195, REQ-196, REQ-093, REQ-066, NFR-013 amended), no blocker question; `STATUS.refined`; `git diff --stat d17a91fe HEAD` touches only `PRD/work/`; product-truth proposal present, so the run gates | 2026-12-11 |
+| 4 | gate-qc | sonnet | ok (PASS) | `0 → 11` | `thejudge-quality-check` verdict PASS, no blocking finding, three Minor build notes recorded in `README.md` under `## Preparation gate`; node changed no file and made no commit (`git status --short` empty at `600b6d6b`) | 2026-12-11 |
 
 ## Open gate
 
-- None
+- Gate: `owner-action` at `gate-qc` PASS (the normal stop of the spec-forming half).
+- Question: answer the eight verdict slots in `PRD/work/scheduled-data-refresh/GATE-QUESTIONS.md` (REQ-251, REQ-252, REQ-253, REQ-195, REQ-196, REQ-093, REQ-066, NFR-013), then merge the docs PR to build. The one open product question is REQ-253: whether the weekly cards-and-prices pull request may merge itself, and whether that starts on or off.
+- Evidence: `PRD/work/scheduled-data-refresh/DESIGN-BRIEF.md`; `README.md` `## Preparation gate` (PASS).
+- Resume: merge the docs PR, then `/graph-implement PRD/work/scheduled-data-refresh/`.
 
 ## Dispatch prompts
 

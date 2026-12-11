@@ -1,4 +1,4 @@
-status: refined
+status: owner-action
 
 # scheduled-data-refresh
 
@@ -13,3 +13,9 @@ Evidence, not authority: `intake/GRAPH-BRIEF.md` (verbatim, staged by the graph 
 ## Autonomous metadata
 
 - Autonomous base: origin/thejudge-auto/scheduled-data-refresh
+
+## Preparation gate
+
+- Quality-check: PASS
+- Checked artifact: `PRD/work/scheduled-data-refresh/DESIGN-BRIEF.md`
+- Findings: none blocking. Three Minor notes for the build: (1) the job timeout and the self-merge wait limit are unmeasured, so set generous limits and record them in the receipt; (2) re-confirm the repository's `allow_auto_merge` and ruleset facts before relying on them (the design already avoids `--auto`); (3) pin the rules TXT link's real file-name format in a test, using a fixture from the existing `findComprehensiveRulesTxtUrl` tests.
