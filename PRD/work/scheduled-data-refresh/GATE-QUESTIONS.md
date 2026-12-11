@@ -1,18 +1,17 @@
 # Gate questions — scheduled-data-refresh
 
-**Decide:** eight product-truth changes, one block each. Answer each
+**Decide:** nine product-truth changes, one block each. Answer each
 `Verdict:` with accept, edit or reject; a reason is required for edit and
 reject. The design behind them is in `DESIGN-BRIEF.md`. There are no blocker
 questions.
 
-**The one open question is REQ-253:** should the weekly cards-and-prices pull
-request merge itself into the live site when every check passes? My
-recommendation: accept REQ-253 as written — the switch is built but off at
-launch, and you turn it on later with one repository setting. If you want it
-on from day one, answer `edit` and write "on". The code is the same either
-way.
+**All nine are answered** (in session, 2026-12-11). The one that was open,
+REQ-253, is decided: the weekly pull request merges itself from day one, once
+you set one repository setting after the code merges. That choice is why
+REQ-254's guards were added.
 
-Order: the three new requirements first (REQ-251, REQ-252, REQ-253), then the
+Order: the four new requirements first (REQ-251, REQ-252, REQ-253, REQ-254,
+the last added on 2026-12-11 at the owner's request), then the
 five amendments (REQ-195, REQ-196, REQ-093, REQ-066, NFR-013). Companion edits
 to non-requirement pages ride with the block they follow from.
 
@@ -52,7 +51,7 @@ opened or pushed to. It uses one token you create and save as a repository
 secret (`DATA_REFRESH_TOKEN`), because a pull request opened with GitHub's
 built-in token starts no checks. The workflow file sitting on `main` is your
 standing approval for this one download; today's rule is that every download
-needs a person to run it (REQ-093). Your local command is unchanged.
+needs a person to run it (REQ-093). Your local command works as before, plus REQ-254's guards.
 
 **What happens if you say no:** nothing runs on a timer. Data moves only when
 you remember to run `npm run data:refresh-pr`, and REQ-252 and REQ-253 have
@@ -77,7 +76,8 @@ of the file, after REQ-249.
 +  - in cards-only mode the change check and the staged list are exactly the seven card-side paths, hard-coded and never globbed: `apps/frontend/public/data/cardMetadata.json`, `apps/backend/data/cardDetailByOracleId.json.br`, `apps/backend/data/cardRulingsByOracleId.json.br`, `apps/backend/data/cardPrintingPricesByOracleId.json.br`, `apps/backend/data/commanderSpellbookComboBlocks.br`, `apps/backend/data/commanderSpellbookComboIndex.json.br`, `apps/backend/data/commanderSpellbookComboSource.meta.json`; the card-side and rule-side lists together equal REQ-195's fourteen paths and never overlap
 +  - in cards-only mode, if any of the seven rule-side paths (`gameRulesByTopic.json`, `gameRulesRuleIndex.json`, `gameRulesTokenStats.json`, `gameRulesGlossary.json`, `gameRulesBookMeta.json` and `gameRulesRuleEmbeddings.json` under `apps/backend/data/`, and `apps/frontend/public/data/gameRulesCoreTopics.json`) differs after the build, the run stops before committing, with an error naming the path
 +  - the pull request opens with a plain-language block saying the weekly scheduled job opened it, what to do (review and merge; a red check means fix before merging) and that the rules files were not touched; it links the workflow run, says whether self-merge (REQ-253) is on, and ends with a fixed marker line identifying it as a scheduled refresh; its commit is made under one fixed job identity (git author name and email)
-+  - a failed Scryfall `default_cards` or `rulings` download keeps REQ-195's hard failure: the job exits non-zero, pushes nothing, and opens no pull request; GitHub's failed-run email is the alert
++  - a failed Scryfall `default_cards` download keeps REQ-195's hard failure: the job exits non-zero, pushes nothing, and opens no pull request; GitHub's failed-run email is the alert. A failed `rulings` download holds back only the rulings (REQ-254)
++  - before anything is committed the run passes REQ-254's data guards; a tripped card or price guard stops it, and a tripped rulings or combos guard holds back only that piece
 +  - when nothing changed, the job ends green with no branch, commit or pull request
 +  - after opening a new pull request, the run closes every older open refresh pull request that is provably its own — head branch `chore/data-refresh-<date>`, body carrying the scheduled marker, and every commit made under the job identity — with a comment naming the new pull request, and deletes that branch; a refresh pull request the owner opened with the local command, or one anyone pushed a commit to, is never closed, edited or deleted
 +  - when the remote already has today's branch, the run supersedes it if it is provably the job's own and otherwise stops with a clear message and pushes nothing
@@ -87,7 +87,7 @@ of the file, after REQ-249.
 +- Constraints:
 +  - never pushes to `main`; `main` is reached only by a pull request
 +  - never builds or stages a rule-side file and never needs AWS; a design step that seems to need the S3 search model is wrong
-+  - the local command `npm run data:refresh-pr` without flags is unchanged: it refreshes, builds and stages all fourteen artifacts, rules included (REQ-195)
++  - the local command `npm run data:refresh-pr` without flags still refreshes, builds and stages all fourteen artifacts, rules included (REQ-195); its one change is that REQ-254's guards run before it commits
 +  - no runtime code path changes; mock-default local development is untouched
 +  - the scanner card-image pipeline (`cardhashes.bin`, `cardScanMap.json`) is out of scope and keeps its own per-run human approval
 +  - a pull request with a red check stays open for the owner; the job never merges it (REQ-253)
@@ -97,6 +97,7 @@ of the file, after REQ-249.
 +  - REQ-093 (the approval this workflow stands in for)
 +  - REQ-252 (the new-rules-edition issue, run by the same workflow)
 +  - REQ-253 (the self-merge switch)
++  - REQ-254 (the data guards and held-back legs)
 +  - REQ-145 (the freshness line that moves when the pull request merges)
 +  - NFR-013 (static snapshot, no runtime sync)
 +- Notes:
@@ -149,14 +150,14 @@ occurs four times in the file, and the one that changes is under
 +
 +- Status: shipped
 +- Summary: A GitHub Actions workflow runs once a week, and on demand, on GitHub's machines. It refreshes cards, prices, rulings and combos through the REQ-195 wrapper in cards-only mode and opens a pull request to `main` when a card-side artifact changed; it never downloads, builds or stages the rules files and needs no AWS access. When it opens a new pull request it closes its own older open one (never one a person opened or pushed to). A second job opens one GitHub issue per newly published Comprehensive Rules edition (REQ-252). The job can merge its own green pull request only while the `DATA_REFRESH_AUTO_MERGE` repository variable is `true` (REQ-253). Pushes, pull requests and merges use the `DATA_REFRESH_TOKEN` repository secret, so the normal checks and deploy run.
-+- Lives in: `.github/workflows/data-refresh.yml`; `scripts/refresh-and-open-pr.mjs` (`--cards-only`, `--self-merge`, supersede); `scripts/check-rules-edition.mjs`; `npm run data:refresh-cards` / `npm run data:build-cards` in `package.json`
-+- Backed by: REQ-251, REQ-252, REQ-253, REQ-195, NFR-013
++- Lives in: `.github/workflows/data-refresh.yml`; `scripts/refresh-and-open-pr.mjs` (`--cards-only`, `--self-merge`, supersede); `scripts/check-refreshed-data.mjs` and `scripts/lib/data-guards.mjs` (REQ-254's guards); `scripts/check-rules-edition.mjs`; `npm run data:refresh-cards` / `npm run data:build-cards` in `package.json`
++- Backed by: REQ-251, REQ-252, REQ-253, REQ-254, REQ-195, NFR-013
  
  ### Artifact builders
 ```
 
 - Verdict: accept
-- Reason: Owner accepted in session, 2026-12-11.
+- Reason: Owner accepted in session, 2026-12-11. The REQ-254 lines (held-back rulings, guards) were added to this diff afterwards, when the owner approved REQ-254 in the same session.
 
 ## REQ-252 — a new Comprehensive Rules edition opens one GitHub issue
 
@@ -213,11 +214,11 @@ REQ-251 block above.
 - Verdict: accept
 - Reason: Owner accepted in session, 2026-12-11, after asking whether a new edition should start a rules refresh instead; issue only.
 
-## REQ-253 — the weekly pull request may merge itself, behind a switch that ships off
+## REQ-253 — the weekly pull request may merge itself, behind a switch you turn on at launch
 
 **What this decides:** whether the weekly cards-and-prices pull request may
 merge itself into the live site when every check passes — and whether it
-starts on or off. This is the question you have not answered yet.
+starts on or off. You answered: on from day one.
 
 **In plain terms:** today every merge into `main` is your click, and the
 local refresh's rules say so (REQ-195: "trunk is reached only by a pull
@@ -229,20 +230,13 @@ merges it only if all of them passed; a red or unfinished check leaves it open
 for you. It never uses GitHub's own auto-merge, because `main` requires no
 checks and that would merge at once without waiting. The merge deploys to
 players as any merge does. It only ever merges the scheduled cards-only pull
-request, never anything else. As written it ships **off**: nothing merges
-until you set the variable.
+request, never anything else. You chose on from day one: setting the variable is one of
+your steps right after the code merges, and nothing merges until you do.
 
-My recommendation is to accept as written and turn it on later. The checks
-look at shapes, not at whether card text is right: the 2026-09-08 download
-garbled 7 rulings and 8 card texts into replacement characters ("Creature
-��� Dragon"), the kind of damage no check looks for. The first scheduled run
-is also a trial with a bigger-than-normal diff. Because each new weekly pull
-request replaces the old one, a late merge costs days, not data. Once the
-trial and a few ordinary weeks look right, set the variable.
-
-If you want it on from day one, answer `edit` with "on": the code is
-identical, the spec's default line changes, and setting the variable joins
-your post-merge steps.
+My recommendation was to start with it off, because the existing checks look
+at shapes, not at whether card text is right. You chose on, and REQ-254's
+guards were added to cover that gap: a refresh that trips one is stopped,
+held back or left for your merge.
 
 **What happens if you say no:** no self-merge is built. Every weekly pull
 request waits for your click, permanently, and turning it on later means a
@@ -258,13 +252,14 @@ REQ-252 block above.
 +### REQ-253
 +- Title: Switchable self-merge of the green weekly scheduled refresh pull request
 +- Priority: low
-+- Description: The scheduled data-refresh workflow (REQ-251) can merge its own cards-only refresh pull request into `main` once every check on it has passed, but only while the repository variable `DATA_REFRESH_AUTO_MERGE` is set to exactly `true`. It ships off: with the variable unset or any other value, the pull request waits for the owner's merge like every other one. A merged refresh deploys through the existing `main` pipeline. This is the one exception to "every merge into `main` is the owner's click", and it covers only this pull request.
++- Description: The scheduled data-refresh workflow (REQ-251) can merge its own cards-only refresh pull request into `main` once every check on it has passed, but only while the repository variable `DATA_REFRESH_AUTO_MERGE` is set to exactly `true`. It is on from launch: the owner sets the variable as a post-merge step. With the variable unset or any other value, the pull request waits for the owner's merge like every other one. A merged refresh deploys through the existing `main` pipeline. This is the one exception to "every merge into `main` is the owner's click", and it covers only this pull request.
 +- Acceptance Criteria:
 +  - with `DATA_REFRESH_AUTO_MERGE` unset or not exactly `true`, the job never merges; the workflow passes the wrapper's `--self-merge` flag only when the variable is `true`
 +  - with it `true`, after opening the pull request the job waits for the `quality-check.yml` run on the pull request's head commit to appear and finish, and merges only when that run concluded `success`; the merge uses a merge commit, deletes the branch, and is pinned to the head commit it checked, so a commit pushed while it waited blocks the merge
 +  - when that run fails, is cancelled, or has not finished within the job's wait limit, the pull request is left open and untouched and the job log says why
 +  - it never uses GitHub's auto-merge (`gh pr merge --auto`): `main` requires no status checks, so auto-merge would merge at once without waiting
 +  - it merges with `DATA_REFRESH_TOKEN` (REQ-251), so the merge's push to `main` starts the normal deploy run; a merge made with the workflow's built-in token would start no workflow and nothing would deploy
++  - a run REQ-254 flagged as a large change is never merged by the job; a held-back rulings or combos leg does not block the merge
 +  - only a pull request the same run opened in cards-only mode is ever merged; `--self-merge` without `--cards-only` is refused, and the local command (REQ-195) never merges
 +  - the wait-and-merge decision is a pure helper unit-tested with injected gh effects; no test hits the network
 +- Constraints:
@@ -272,16 +267,110 @@ REQ-252 block above.
 +  - turning the switch on or off is a repository setting and needs no code change
 +- Dependencies:
 +  - REQ-251 (the workflow and token)
++  - REQ-254 (the guards a merged refresh has passed)
 +  - REQ-195 (the owner-merges rule this makes one exception to)
 +- Notes:
 +  - reserved and proposed by the `scheduled-data-refresh` package (2026-12-11)
-+  - default at launch: off, decided at the `scheduled-data-refresh` define gate; the owner turns it on by setting the variable once the first scheduled pull requests have looked right
++  - default at launch: on, decided by the owner at the `scheduled-data-refresh` define gate (2026-12-11); the owner sets the variable right after the code pull request merges, and REQ-254's guards are what a self-merged refresh has passed
 ```
 
-- Verdict: edit
-- Reason: On from day one: the self-merge is built as proposed, but the default at launch is on. Setting DATA_REFRESH_AUTO_MERGE to true joins the owner's post-merge steps. Owner answered in session, 2026-12-11.
+- Verdict: accept
+- Reason: Owner chose on from day one in session, 2026-12-11. The block above was rewritten to say so and is accepted as rewritten.
 
-## REQ-195 — your local refresh command stays as it is; the "never on a timer" rule goes
+## REQ-254 — every refresh is checked before it ships, and rulings and combos can be held back
+
+**What this decides:** whether a refresh checks the data it just built before
+committing it, and whether a problem with rulings or combos holds back only
+that piece while cards and prices still ship.
+
+**In plain terms:** today a refresh only checks that each download finished.
+Nothing looks inside. The 2026-09-08 refresh committed rulings with 15 junk
+replacement characters in them, and no check failed. With self-merge on from
+day one (REQ-253), a bad download would reach players with no one looking. This
+adds five guards that compare the freshly built data with what is committed:
+
+1. Garbled text: any junk replacement character in a card name, card text or
+   ruling.
+2. Shrinking data: the card, printing, ruling or combo count drops by more
+   than a small margin.
+3. Missing prices: fewer than 88% of printings carry a price (it has been 91%
+   to 92%).
+4. Known cards: five staples, such as Sol Ring and Lightning Bolt, must be
+   present with card text and a price.
+5. Unusually large change: more than 600 new cards, or more than 50 existing
+   cards gone or renamed.
+
+Cards and prices are all or nothing: a tripped guard stops the run and nothing
+is pushed. Rulings and combos are separate legs on the weekly run: if a leg's
+download fails or its guard trips, that piece keeps last week's committed data
+and the rest ships in one pull request that says what was held back. Guard 5
+does not stop anything: the pull request opens with a note and waits for your
+merge instead of merging itself. The guards also run on your local refresh.
+There, guards 1 to 4 stop the run, since you are there to rerun it, and guard
+5 only adds its note. If a count really did drop, one local flag lets you
+ship it; the weekly job can never use that flag.
+
+You get told two ways. A stopped run fails, and GitHub emails you. A run that
+held a piece back, or left a large change for you, still ships or opens what
+it can and then ends as failed on purpose, so the same email reaches you.
+
+Every refresh is a commit, so a bad one is undone by reverting its pull
+request; the pull request description says so.
+
+**What happens if you say no:** no guards are built. Self-merge relies on the
+existing checks, which look at the shape of the data and not its content, and
+one failed rulings download stops the whole weekly refresh.
+
+Proposed diff — `PRD/sections/functional-requirements.md`: append after the
+REQ-253 block above.
+
+```diff
+@@ end of file, after REQ-253's last Notes line @@
+   - default at launch: on, decided by the owner at the `scheduled-data-refresh` define gate (2026-12-11); the owner sets the variable right after the code pull request merges, and REQ-254's guards are what a self-merged refresh has passed
++
++### REQ-254
++- Title: Data guards on every refresh, and held-back rulings and combos on the scheduled run
++- Priority: medium
++- Description: Before a refresh commits anything, the refresh wrapper (REQ-195) compares the freshly built card-side artifacts with the committed ones and runs a fixed set of guards. A guard that trips on cards or prices stops the run with nothing pushed. On the scheduled cards-only run (REQ-251) rulings and combos are separate legs: when a leg's download fails or its guard trips, that leg's committed artifacts are kept byte for byte and the rest still ships in one pull request. An unusually large card change opens the pull request but blocks self-merge (REQ-253). The guards also run on the local command, where every tripped guard stops the run. Before this requirement a refresh checked only that each download succeeded, and the 2026-09-08 refresh committed rulings carrying 15 U+FFFD replacement characters.
++- Acceptance Criteria:
++  - the guards are pure functions in `scripts/lib/data-guards.mjs` that take the committed artifact (read from `HEAD`) and the freshly built one and return a result; `scripts/check-refreshed-data.mjs` runs them and the wrapper calls it after the build and before any commit or push (the wrapper has already cut its branch off `origin/main`, so `HEAD` is `origin/main`); every limit below is a named constant in that one module
++  - garbled text: any U+FFFD in a `name` in `cardMetadata.json` or in an `oracleText` or `typeLine` in `cardDetailByOracleId.json.br` stops the run; any U+FFFD in a ruling `comment` trips the rulings leg; any U+FFFD in the combo index or in any combo block trips the combos leg; `commanderSpellbookComboBlocks.br` is many separate brotli streams, so each block is decoded through the index's `blocks` offsets, never the file as one stream
++  - shrinking data: the run stops when the built card count (`cardMetadata.json` entries) or the built printing count (`cardPrintingPricesByOracleId.json.br`) is more than 1% below the committed count; the rulings leg trips when the total ruling count is more than 2% below; the combos leg trips when the combo index `manifest.variantCount` is more than 5% below
++  - missing prices: the run stops when fewer than 88% of built printings carry a `usd` or `usdFoil` value
++  - known cards: the run stops unless Sol Ring, Lightning Bolt, Counterspell, Swords to Plowshares and Llanowar Elves are each present by exact name in `cardMetadata.json`, with non-empty `oracleText` in the card detail artifact and at least one priced printing
++  - large change: card ids are the `cardId` values in `cardMetadata.json`. When more than 600 are new, or more than 50 committed ones are missing or carry a different name, the run is flagged as needing the owner: the pull request still opens, its description opens with a note giving the numbers, `--self-merge` leaves it unmerged and says why in the job log, and the scheduled run then exits non-zero so GitHub's failed-run email reaches the owner. On a local run the flag only adds the note
++  - a stop exits non-zero before any commit or push, leaves nothing on `origin` and opens no pull request; the error names the guard, the measured value and the limit
++  - held-back legs exist only in cards-only mode. The rulings leg is `apps/backend/data/cardRulingsByOracleId.json.br`; the combos leg is the three `commanderSpellbookCombo*` paths, always held or shipped together so the source marker and the combo artifacts agree (REQ-196). A held leg's paths are restored to `HEAD` and never staged, and the pull request description lists each held piece with its reason
++  - the refresh script and `scripts/check-refreshed-data.mjs` write to one ignored report file, `.tmp/data-refresh-report.json`: download holds, guard stops, guard holds, the large-change flag and the measured numbers; the wrapper reads it through an injected effect
++  - in cards-only mode a failed Scryfall `rulings` download holds the rulings leg rather than stopping the run: `refresh-scryfall-data.mjs --cards-only` logs the failure, deletes any stale rulings download so `build-card-rulings.mjs` keeps the committed artifact (its existing behaviour when the download file is missing), and records the hold in the report file; a failed Commander Spellbook download keeps today's reuse of the committed combo artifacts and counts as a held combos leg; a failed `default_cards` download still stops the run (REQ-251)
++  - a run that held a leg back ships the rest first — opens the pull request and, under REQ-253, merges it — and then exits non-zero with a message naming the held piece, so GitHub's failed-run email is the alert; when the held legs were the only changes, no pull request opens and the run still exits non-zero
++  - without `--cards-only` nothing is held back: a tripped rulings or combos guard stops the local run like any other guard, a failed rulings download is the hard failure it is today, and the large-change flag only adds its note
++  - a local-only `--accept-count-drop` flag lets the owner ship a real drop: it turns off the shrinking-data guard for that run and nothing else, and the pull request description says it was used; it is refused together with `--cards-only`, and the workflow shape test asserts the workflow never passes it
++  - `scripts/check-refreshed-data.mjs` passes when the committed artifacts are compared with themselves, and a script test asserts it
++  - every limit is exclusive: a value exactly at a limit passes, and the unit tests pin both sides of each limit
++  - every refresh pull request description, local or scheduled, ends its plain-language block with the recovery line: reverting the pull request restores the previous data and redeploys it
++  - the guards and the hold decisions are unit-tested with small fixtures and injected file and git effects; no test hits the network
++- Constraints:
++  - guards read only committed and freshly built artifacts; no network call and no runtime code path
++  - cards and prices are never held back or shipped in part: they ship whole or the run stops
++  - price movement is not a guard: 79% and 87% of prices changed between the last three refreshes, so it carries no signal
++  - a limit changes only by amending this requirement
++- Dependencies:
++  - REQ-195 (the wrapper the guards run in)
++  - REQ-251 (the scheduled run and its legs)
++  - REQ-253 (the self-merge the large-change flag blocks)
++  - REQ-196 (the combo marker the combos leg keeps consistent)
++- Notes:
++  - reserved and proposed by the `scheduled-data-refresh` package (2026-12-11), added at the owner's request after choosing self-merge on from day one
++  - limits were measured on 2026-12-11 against the committed artifacts of the 2026-09-09, 2026-10-06 and 2026-12-11 refreshes: cards 34,356 → 34,639 → 35,144; printings 105,557 → 106,746 → 108,380; rulings 78,734 → 79,491 → 80,726; combos 108,484 → 113,858 → 132,055; priced share 91.3% → 91.7% → 92.5%. No count ever fell. Across all refreshes since June 2026 the most card ids removed in one refresh was 38 and the most renamed was 2; cards added per refresh were 287 (one month), 506 (two months) and 973 (three months)
++  - a set release week will trip the large-change flag a few times a year by design: those are the weeks the owner looks
++  - a real count drop past a limit holds that piece on every scheduled run, with a failed-run email each week, until the owner ships it once with the local `--accept-count-drop` flag
+```
+
+- Verdict: accept
+- Reason: Owner approved this design in session, 2026-12-11 ("this is exactly what i meant"), after asking for guard rails and for failed pieces not to block the rest.
+
+## REQ-195 — your local refresh command gains the guards; the "never on a timer" rule goes
 
 **What this decides:** whether the requirement for your local one-command
 refresh drops its "never a CI cron" and "the owner merges every refresh"
@@ -298,8 +387,9 @@ covers everything, rules included; the only timed run is REQ-251's cards-only
 job, approved by the workflow being on `main`; and the only pull request that
 may merge itself is the scheduled one, under REQ-253's switch. It describes
 the local command as run on demand and for every rules session, rather than
-weekly, and adds one acceptance line for the `--cards-only` flag. Nothing
-about how the local command behaves changes.
+weekly, and adds one acceptance line for the `--cards-only` flag. The one
+change to how the local command behaves is REQ-254's guards, which run before
+it commits.
 
 **What happens if you say no:** REQ-195 keeps saying "never a CI cron" and
 "owner merges", which contradicts REQ-251 and REQ-253 if you accept them.
@@ -334,7 +424,8 @@ Proposed diff — `PRD/sections/functional-requirements.md`, `### REQ-195`
    - fails clearly when `gh` is unauthenticated rather than half-completing
 +  - a `--cards-only` flag selects REQ-251's cards-only mode (card-side refresh,
 +    build and staged paths only); without it the command refreshes, builds and
-+    stages all fourteen committed artifacts exactly as before
++    stages all fourteen committed artifacts as before; REQ-254's data guards
++    run in both modes before anything is committed
  - Constraints:
 -  - local and owner-invoked only; no CI cron and no unattended network download
 -    (the REQ-093 / DEC-162 human-approval posture is unchanged)
@@ -359,7 +450,24 @@ Proposed diff — `PRD/sections/functional-requirements.md`, `### REQ-195`
    - REQ-145 (the freshness line that advances when the refresh merges)
    - NFR-013 (static-snapshot, no-runtime-sync posture)
 +  - REQ-251 (the weekly scheduled cards-only run of this wrapper)
++  - REQ-254 (the data guards this wrapper runs before committing)
  - Notes:
+@@ ### REQ-195 — Description, the "Fresh card prices are the headline" sentence @@
+   forward. Fresh card prices are the headline: if the upstream card/rulings
+-  bulk download fails, the run is a hard failure that opens no pull request
+-  rather than a misleading one. The Commander Spellbook combo corpus — which
++  bulk download fails on a local run, the run is a hard failure that opens no
++  pull request rather than a misleading one (on the scheduled cards-only run a
++  failed rulings download holds back only the rulings, REQ-254). The Commander
++  Spellbook combo corpus — which
+@@ ### REQ-195 — Acceptance Criteria, the failed-download line @@
+-  - a failed `default_cards`/`rulings` bulk download is a hard failure: the run
+-    exits non-zero, cuts no branch, commits nothing, and opens no pull request
+-    (never a stale or misleading one)
++  - on a local run a failed `default_cards`/`rulings` bulk download is a hard
++    failure: the run exits non-zero, commits nothing, and opens no pull request
++    (never a stale or misleading one); on the scheduled cards-only run a failed
++    `rulings` download holds back only the rulings (REQ-254)
 @@ ### REQ-195 — last Notes item @@
    - the original "every corpus fresh weekly" scope is amended by REQ-196: cards,
 -    rulings, and rules still refresh every run, but combos are hash-gated (reused

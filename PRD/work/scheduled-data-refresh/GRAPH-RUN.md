@@ -21,6 +21,7 @@
 ## Open gate
 
 - Gate: `owner-action` at `gate-qc` PASS (the normal stop of the spec-forming half).
+- Update 2026-12-11 (after the park, in session): the owner answered all slots (all accept; REQ-253 rewritten to on from day one) and approved a ninth block, REQ-254. What remains is merging the docs PR.
 - Question: answer the eight verdict slots in `PRD/work/scheduled-data-refresh/GATE-QUESTIONS.md` (REQ-251, REQ-252, REQ-253, REQ-195, REQ-196, REQ-093, REQ-066, NFR-013), then merge the docs PR to build. The one open product question is REQ-253: whether the weekly cards-and-prices pull request may merge itself, and whether that starts on or off.
 - Docs PR: https://github.com/ChrisMiho/TheJudge/pull/346 (`thejudge-auto/scheduled-data-refresh → main`, opened, not merged). Terminal state: `PARKED`.
 - Evidence: `PRD/work/scheduled-data-refresh/DESIGN-BRIEF.md`; `README.md` `## Preparation gate` (PASS).
