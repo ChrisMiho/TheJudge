@@ -33,6 +33,7 @@ Do not rename package folders to encode status.
 
 | Package | Note |
 | --- | --- |
+| scheduled-data-refresh | Weekly GitHub Actions refresh of cards, prices, rulings and combos; new-rules-edition issue; self-merge switch ships off (REQ-251–253). Quality-check PASS — answer `GATE-QUESTIONS.md` (eight verdicts), then merge the docs PR to build |
 
 ## deferred
 
