@@ -33,6 +33,10 @@ export const COMMITTED_ARTIFACT_PATHS = [
   "apps/backend/data/gameRulesByTopic.json",
   "apps/backend/data/gameRulesRuleIndex.json",
   "apps/backend/data/gameRulesTokenStats.json",
+  // Written by `build-game-rules.mjs` alongside the rule index; both move
+  // whenever the Comprehensive Rules edition moves.
+  "apps/backend/data/gameRulesGlossary.json",
+  "apps/backend/data/gameRulesBookMeta.json",
   "apps/frontend/public/data/gameRulesCoreTopics.json",
   "apps/backend/data/gameRulesRuleEmbeddings.json",
   "apps/backend/data/cardPrintingPricesByOracleId.json.br",
