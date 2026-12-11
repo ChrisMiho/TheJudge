@@ -2,6 +2,18 @@
 
 Product truth and workflow: start at `PRD/README.md` and `AGENT-SKILLS.md`.
 
+## Commands
+
+- Full gate before calling work done: `npm run quality:check` (typecheck,
+  lint, format, coverage, script tests, built-server and browser smoke runs).
+- Quick checks while working: `npm run typecheck`, `npm run lint`.
+- One app test file:
+  `npm --workspace apps/frontend exec -- vitest run src/<file>.test.tsx`
+  (same form for `apps/backend`).
+- One script test file: `node --test scripts/<file>.test.mjs`.
+- Local green is not CI green (CI is Node 22 on x86). Confirm `gh pr checks`
+  before calling a PR ready.
+
 ## Communication style
 
 Speak in concise, direct sentences. No hedging, no padding.
@@ -42,7 +54,9 @@ here — do not invoke `brainstorming`, `writing-plans`, `executing-plans`, or
 `subagent-driven-development`, and do not write specs to
 `docs/superpowers/specs/`. Use `thejudge-refinement` to shape an idea and
 `thejudge-map-out` to plan slices; the design record is `DESIGN-BRIEF.md` plus
-a `DEC-` entry, never a parallel spec file.
+the product-truth proposal in `GATE-QUESTIONS.md`, never a parallel spec file.
+The decision log is retired: amend the feature spec in place, never add a
+`DEC-###`.
 
 Superpowers' non-overlapping skills still apply: `systematic-debugging`,
 `test-driven-development`, `verification-before-completion`,

@@ -13,7 +13,9 @@ here — do not invoke `brainstorming`, `writing-plans`, `executing-plans`, or
 `subagent-driven-development`, and do not write specs to
 `docs/superpowers/specs/`. Use `thejudge-refinement` to shape an idea and
 `thejudge-map-out` to plan slices; the design record is `DESIGN-BRIEF.md` plus
-a `DEC-` entry, never a parallel spec file.
+the product-truth proposal in `GATE-QUESTIONS.md`, never a parallel spec file.
+The decision log is retired: amend the feature spec in place, never add a
+`DEC-###`.
 
 Superpowers' non-overlapping skills still apply: `systematic-debugging`,
 `test-driven-development`, `verification-before-completion`,
