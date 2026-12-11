@@ -1,6 +1,6 @@
 {
-  "edition": "2026-09-25",
-  "sourceSha256": "8d860e451f20f38865b725b42d82feb714c725373dd8f3b32b8652b3eeb070ca",
+  "edition": "2026-11-06",
+  "sourceSha256": "d1b8d46e80920f6e063f7e74daee25b03ec35b5bbf5cc1e16b4df799be12e3bc",
   "partTitles": {
     "1": "Game Concepts",
     "2": "Parts of a Card",

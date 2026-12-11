@@ -4,7 +4,7 @@
   "tier": 1,
   "review": {
     "status": "approved",
-    "reviewedOn": "2026-10-07"
+    "reviewedOn": "2026-12-11"
   },
   "cards": [
     {
@@ -22,7 +22,7 @@
     "outcome": "does-not-work",
     "shortAnswer": "No: the Clone is a copy of the Wildblood Pack but is itself not a double-faced card, so it can't transform.",
     "answer": "A Clone enters the battlefield as a copy of Wildblood Pack (the back face of a double-faced card). The Clone will be a copy of the Wildblood Pack. Because the Clone is itself not a double-faced card, it can’t transform.",
-    "decidingRuleIds": ["712.9"]
+    "decidingRuleIds": ["701.27d"]
   },
   "source": {
     "authority": "wotc-comprehensive-rules",
@@ -34,8 +34,8 @@
     "retrievedOn": "2026-10-06",
     "questionAuthorship": "The question is this project's own natural-language phrasing of the scenario the cited rule's official example describes; the answer is the rule's official example text, verbatim.",
     "pool": "cr-example",
-    "ruleId": "712.9",
-    "sectionTitle": "Double-Faced Cards"
+    "ruleId": "701.27d",
+    "sectionTitle": "Keyword Actions"
   },
   "layers": {
     "requiredFacts": [],
@@ -43,9 +43,9 @@
     "variants": []
   },
   "snapshot": {
-    "ruleIndexHash": "0201009f91facef5e4e8d2ab7e5178ad77a24dc7e8d0e6db78cf1d9313bf709d",
+    "ruleIndexHash": "1aeaa3565964024ed693785a4ec7653af4073da97aebe1ee76eb27b7343e19d2",
     "dependsOnHashes": {
-      "rules": "b5058bbb4e6f1411745cc092d1e2950176706595ac3d327eb9de47dcd28327e2",
+      "rules": "b6a042af25c39c16ff2dbedc3069c8e5fcd486d69938a7c4e804e99030f55545",
       "oracle": "9bb2fcfca949fa8f8b31ab22664bf41e5ba76854ded40e2800206825f745644c",
       "rulings": "3bce97a3817b3ffa0c5e36a4993d54c8496e4084a3033c8eef3efaec14807548"
     }

@@ -1,0 +1,50 @@
+{
+  "id": "beam-me-up-final-frontier-sorcery-timing",
+  "formatVersion": 2,
+  "tier": 2,
+  "review": {
+    "status": "draft",
+    "reviewedOn": null
+  },
+  "cards": [
+    {
+      "oracleId": "26f7e903-2a00-4878-b8b7-d5abe35c9526",
+      "name": "Final Frontier"
+    }
+  ],
+  "gameState": null,
+  "question": "Final Frontier, a sorcery with beam me up, is in my graveyard. During my opponent's turn, can I cast it from my graveyard by paying its beam me up cost and returning a creature I control to my hand?",
+  "expected": {
+    "outcome": "does-not-work",
+    "shortAnswer": "No: beam me up doesn't change when you can cast the card, so a sorcery can be cast this way only when you could normally cast a sorcery.",
+    "answer": "You must still follow any timing restrictions and permissions, including those based on the card's type. For instance, you can cast a sorcery using beam me up only when you could normally cast a sorcery.",
+    "decidingRuleIds": ["702.196a"]
+  },
+  "source": {
+    "authority": "wotc-card-ruling",
+    "pool": "mechanic",
+    "type": "Official WotC card ruling",
+    "publisher": "Wizards of the Coast",
+    "cardName": "Final Frontier",
+    "oracleId": "26f7e903-2a00-4878-b8b7-d5abe35c9526",
+    "rulingDate": "2026-10-07",
+    "committedDataPath": "apps/backend/data/cardRulingsByOracleId.json.br",
+    "license": "Reproduced from the official Wizards of the Coast card-ruling text distributed for use by Magic: The Gathering tools and reference sites; this project already commits and serves this exact rulings corpus in production (see committedDataPath) as its card-ruling retrieval source.",
+    "retrievedOn": "2026-12-11",
+    "questionAuthorship": "The question is this project's own natural-language phrasing of a scenario the cited card's official ruling directly answers; the answer is the ruling's text, verbatim."
+  },
+  "layers": {
+    "requiredFacts": [],
+    "irrelevantFacts": [],
+    "variants": []
+  },
+  "snapshot": {
+    "ruleIndexHash": "1aeaa3565964024ed693785a4ec7653af4073da97aebe1ee76eb27b7343e19d2",
+    "dependsOnHashes": {
+      "rules": "d40a77b8b5594979012154eab8e8afd716088e6cd23565c07d930c36b85024b5",
+      "oracle": "b8f25e1ef1ac33012e2de94474a0968b8ac06273e1020b8a8ebd6378a93afedd",
+      "rulings": "747c4f9da1864108ef5bdc18760152ff68a46cb05ec1040cf6048f817104f3ce"
+    }
+  },
+  "whyHard": "Casting from the graveyard for an alternative cost feels like a special action with its own timing, so players expect to do it at instant speed."
+}

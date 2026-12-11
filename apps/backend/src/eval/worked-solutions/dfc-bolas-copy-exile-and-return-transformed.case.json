@@ -4,7 +4,7 @@
   "tier": 2,
   "review": {
     "status": "approved",
-    "reviewedOn": "2026-10-07"
+    "reviewedOn": "2026-12-11"
   },
   "cards": [
     {
@@ -22,7 +22,7 @@
     "outcome": "does-not-work",
     "shortAnswer": "No: it will only be exiled and won't return to the battlefield at all.",
     "answer": "If another permanent that isn't a double-faced card (such as Mirror Image) becomes a copy of Nicol Bolas, the Ravager, activating the ability to exile it and return it transformed will only exile it. It won't return to the battlefield at all.",
-    "decidingRuleIds": ["712.9", "701.27a"]
+    "decidingRuleIds": ["701.27d", "701.27a"]
   },
   "source": {
     "authority": "wotc-card-ruling",
@@ -43,9 +43,9 @@
     "variants": []
   },
   "snapshot": {
-    "ruleIndexHash": "0201009f91facef5e4e8d2ab7e5178ad77a24dc7e8d0e6db78cf1d9313bf709d",
+    "ruleIndexHash": "1aeaa3565964024ed693785a4ec7653af4073da97aebe1ee76eb27b7343e19d2",
     "dependsOnHashes": {
-      "rules": "9903ec2c74fc3c76f1a7c97cfd23cdf216ab0e9a8afca33a6338e66b0273f7f8",
+      "rules": "773ad0309cee8a177e6b0180c72fa72137bd288965d29fd0865c76a2d4336168",
       "oracle": "d33d9bbe27a0f52d04646501955d2c1415a36c31b9f719447547ec7313179ab9",
       "rulings": "8d0acb43bc4ba8ccdbc6e6c26b40f257a996c81fd382efb39470955b55ea6b08"
     }

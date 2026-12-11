@@ -4,7 +4,7 @@
   "tier": 3,
   "review": {
     "status": "approved",
-    "reviewedOn": "2026-10-10",
+    "reviewedOn": "2026-12-11",
     "note": "Approved one by one in define-gate slot G3-11 of the resolution-recipe-eval package (REQ-224 exception (b)); the docs PR carrying the answered slot merged 2026-10-10."
   },
   "cards": [
@@ -44,9 +44,9 @@
     "variants": []
   },
   "snapshot": {
-    "ruleIndexHash": "83542d5c015e3ef6a1e196f5a644d71c4fb0c0d2bf44cb831fd914249f309123",
+    "ruleIndexHash": "1aeaa3565964024ed693785a4ec7653af4073da97aebe1ee76eb27b7343e19d2",
     "dependsOnHashes": {
-      "rules": "427b7f275aed20ad6e5f4f5a811677f4496ece6178b4d32a85d0384fde4580c2",
+      "rules": "e80f10fed1e9bd75539d84ae092b03adec6bcdc70ea4b4ed64e393a74594e868",
       "oracle": "06657c8d032b3d3c0caa4cdf68df39e92ae70d308e21e42f7205f0f492e49c8e",
       "rulings": "c559d99a8d393b38661a02a5a7b6d8147b1106a9851a3b5fcfa0b144f6109ff0"
     }

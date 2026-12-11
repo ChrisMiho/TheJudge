@@ -111,7 +111,7 @@
     },
     {
       "question": "If I cast a prototype card for its alternative cost, does the creature’s power, toughness, and color come from the normal side or the prototype side once it’s on the battlefield?",
-      "expectedRuleId": "718.3b",
+      "expectedRuleId": "719.3b",
       "sectionTitle": "Prototype Cards",
       "source": "synthetic"
     },
@@ -183,7 +183,7 @@
     },
     {
       "question": "If a card or ability is currently resolving and the turn ends, does that effect still finish, or is it removed from the stack and doesn’t happen?",
-      "expectedRuleId": "724.2b",
+      "expectedRuleId": "725.1b",
       "sectionTitle": "Ending Turns and Phases",
       "source": "synthetic"
     },
@@ -195,7 +195,7 @@
     },
     {
       "question": "If I gain control of my opponent’s turn, can I decide whether they want to concede or draw the game, or do they make those decisions themselves?",
-      "expectedRuleId": "723.5b",
+      "expectedRuleId": "724.5b",
       "sectionTitle": "Controlling Another Player",
       "source": "synthetic"
     },
@@ -231,7 +231,7 @@
     },
     {
       "question": "If I have a card with that smaller inset text box inside the main text box, does that mean it’s an Omen card and has special rules during the game?",
-      "expectedRuleId": "720.1",
+      "expectedRuleId": "721.1",
       "sectionTitle": "Omen Cards",
       "source": "synthetic"
     },
@@ -261,7 +261,7 @@
     },
     {
       "question": "If I put a copy of an Aura on the battlefield by copying an existing one, does the new copy count as having just entered the battlefield for triggered abilities?",
-      "expectedRuleId": "730.2b",
+      "expectedRuleId": "731.2b",
       "sectionTitle": "Merging with Permanents",
       "source": "synthetic"
     },
@@ -279,8 +279,8 @@
     },
     {
       "question": "If I have a melded creature on the battlefield and it dies, does it count as one creature dying or two separate cards going to the graveyard for triggered abilities?",
-      "expectedRuleId": "712.21",
-      "sectionTitle": "Double-Faced Cards",
+      "expectedRuleId": "713.8",
+      "sectionTitle": "Meld Cards",
       "source": "synthetic"
     },
     {
@@ -297,7 +297,7 @@
     },
     {
       "question": "If I already have the initiative and an effect tells me to take the initiative again, does that create a new instance of the initiative or just trigger the related ability once?",
-      "expectedRuleId": "726.5",
+      "expectedRuleId": "727.5",
       "sectionTitle": "The Initiative",
       "source": "synthetic"
     },
@@ -339,7 +339,7 @@
     },
     {
       "question": "If an effect lets me put a card onto the battlefield from the top of my library while another effect wants me to exile cards from the top of my library instead of paying life, does the card entering the battlefield count as being exiled by that effect?",
-      "expectedRuleId": "614.13c",
+      "expectedRuleId": "614.13b",
       "sectionTitle": "Replacement Effects",
       "source": "synthetic"
     },
@@ -441,8 +441,8 @@
     },
     {
       "question": "If I meld Fang, Fearless l’Cie and Vanille, Cheerful l’Cie, when exactly does Ragnarok, Divine Deliverance enter the battlefield?",
-      "expectedRuleId": "712.5g",
-      "sectionTitle": "Double-Faced Cards",
+      "expectedRuleId": "713.2g",
+      "sectionTitle": "Meld Cards",
       "source": "synthetic"
     },
     {
@@ -459,7 +459,7 @@
     },
     {
       "question": "If I’m controlling my opponent’s turn, can I choose to make them concede the game on their behalf?",
-      "expectedRuleId": "723.6",
+      "expectedRuleId": "724.6",
       "sectionTitle": "Controlling Another Player",
       "source": "synthetic"
     },
@@ -495,8 +495,8 @@
     },
     {
       "question": "If I have the two halves of a meld card on the battlefield, can I still transform or turn either half face down like a regular double-faced card?",
-      "expectedRuleId": "712.4c",
-      "sectionTitle": "Double-Faced Cards",
+      "expectedRuleId": "713.1c",
+      "sectionTitle": "Meld Cards",
       "source": "synthetic"
     },
     {
@@ -555,7 +555,7 @@
     },
     {
       "question": "If I win the subgame created by my card, do any of the cards I played or effects that happened there carry over and affect the main game?",
-      "expectedRuleId": "729.1b",
+      "expectedRuleId": "730.1b",
       "sectionTitle": "Subgames",
       "source": "synthetic"
     },
@@ -585,19 +585,19 @@
     },
     {
       "question": "If I control a melded creature and an opponent casts a spell that says \"turn target creature face down,\" can I turn my melded creature face down?",
-      "expectedRuleId": "712.16",
+      "expectedRuleId": "712.13",
       "sectionTitle": "Double-Faced Cards",
       "source": "synthetic"
     },
     {
       "question": "If my opponent casts a spell illegally and it gets reversed, do I still keep priority and get to decide what to do next?",
-      "expectedRuleId": "733.2",
+      "expectedRuleId": "734.2",
       "sectionTitle": "Handling Illegal Actions",
       "source": "synthetic"
     },
     {
       "question": "If I become the monarch on my turn while my opponent is currently the monarch, do they lose that status immediately, or can there be a moment when we’re both monarchs?",
-      "expectedRuleId": "725.3",
+      "expectedRuleId": "726.3",
       "sectionTitle": "The Monarch",
       "source": "synthetic"
     },
@@ -687,14 +687,14 @@
     },
     {
       "question": "If I cast a spell that causes one of my double-faced cards to transform, does the trigger that happens “as it transforms” go on the stack before the card is fully face-up on the other side, or after?",
-      "expectedRuleId": "712.20",
-      "sectionTitle": "Double-Faced Cards",
+      "expectedRuleId": "701.27i",
+      "sectionTitle": "Keyword Actions",
       "source": "synthetic"
     },
     {
       "question": "If my melded creature is put into my graveyard, can I choose the order the two cards go into, and does that work the same way if they go back to my library?",
-      "expectedRuleId": "712.21a",
-      "sectionTitle": "Double-Faced Cards",
+      "expectedRuleId": "713.8a",
+      "sectionTitle": "Meld Cards",
       "source": "synthetic"
     },
     {
@@ -753,13 +753,13 @@
     },
     {
       "question": "If my melded permanent includes a flip card and I flip it, do I use the flip card’s alternate face for the entire melded permanent’s characteristics?",
-      "expectedRuleId": "730.2h",
+      "expectedRuleId": "731.2h",
       "sectionTitle": "Merging with Permanents",
       "source": "synthetic"
     },
     {
       "question": "If I have a creature card face down on the battlefield and then it merges with another permanent on top of it, does the creature count as having been flipped face up for effects that care about turning face up?",
-      "expectedRuleId": "730.2e",
+      "expectedRuleId": "731.2e",
       "sectionTitle": "Merging with Permanents",
       "source": "synthetic"
     },
@@ -849,13 +849,13 @@
     },
     {
       "question": "When I play a Saga, how do I know which Chapter happens first if there are multiple chapters listed?",
-      "expectedRuleId": "714.2a",
+      "expectedRuleId": "715.2a",
       "sectionTitle": "Saga Cards",
       "source": "synthetic"
     },
     {
       "question": "If a card says something happens at the beginning of day or night, what happens if the game is currently in the “neither” state—does that trigger count as day or night?",
-      "expectedRuleId": "731.2c",
+      "expectedRuleId": "732.2c",
       "sectionTitle": "Day and Night",
       "source": "synthetic"
     },
@@ -915,7 +915,7 @@
     },
     {
       "question": "If I activate an ability that says to transform my permanent, but I've already transformed it earlier this turn, does it transform again or does nothing happen?",
-      "expectedRuleId": "701.27f",
+      "expectedRuleId": "701.27g",
       "sectionTitle": "Keyword Actions",
       "source": "synthetic"
     },
@@ -933,7 +933,7 @@
     },
     {
       "question": "If a card creates a subgame, can I use cards that are in my actual deck or on the battlefield in that subgame, or do I only use what’s specifically brought into the subgame?",
-      "expectedRuleId": "729.4",
+      "expectedRuleId": "730.4",
       "sectionTitle": "Subgames",
       "source": "synthetic"
     }

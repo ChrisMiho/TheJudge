@@ -62,6 +62,10 @@
       "hit": ["702.131a"],
       "miss": []
     },
+    "assimilate-the-best-of-both-worlds-dryad-arbor": {
+      "hit": ["701.72a"],
+      "miss": []
+    },
     "assist-bloodborn-scoundrels": {
       "hit": ["702.132a"],
       "miss": []
@@ -92,6 +96,10 @@
     },
     "battle-cry-hero-of-bladehold": {
       "hit": ["702.91a"],
+      "miss": []
+    },
+    "beam-me-up-final-frontier-sorcery-timing": {
+      "hit": ["702.196a"],
       "miss": []
     },
     "behold-celestial-reunion": {
@@ -453,16 +461,16 @@
       "miss": []
     },
     "dfc-bolas-copy-exile-and-return-transformed": {
-      "hit": ["712.9", "701.27a"],
+      "hit": ["701.27d", "701.27a"],
       "miss": []
     },
     "dfc-modal-double-faced-card-legality": {
-      "hit": ["712.12"],
-      "miss": ["712.8f"]
+      "hit": ["712.9"],
+      "miss": ["712.6e"]
     },
     "dfc-sever-the-bloodline-double-faced-name": {
       "hit": [],
-      "miss": ["712.8d"]
+      "miss": ["712.6c"]
     },
     "discard-mind-maggots": {
       "hit": ["701.9a"],
@@ -481,23 +489,23 @@
       "miss": []
     },
     "double-faced-clone-of-back-face-cannot-transform": {
-      "hit": ["712.9"],
+      "hit": ["701.27d"],
       "miss": []
     },
     "double-faced-cytoshape-copy-and-moonmist": {
-      "hit": ["712.9"],
+      "hit": ["701.27d"],
       "miss": []
     },
     "double-faced-melded-host-dies": {
-      "hit": ["712.21"],
+      "hit": ["713.8"],
       "miss": []
     },
     "double-faced-otherworldly-journey-melded-host": {
-      "hit": ["712.21c"],
+      "hit": ["713.8c"],
       "miss": []
     },
     "double-faced-village-ironsmith-keeps-bonus": {
-      "hit": ["712.18"],
+      "hit": ["701.27c"],
       "miss": []
     },
     "double-strike-terror-of-mount-velus": {
@@ -831,8 +839,8 @@
       "miss": ["613.7"]
     },
     "layers-hand-size-timestamp-thought-eater": {
-      "hit": ["613.7", "402.2"],
-      "miss": []
+      "hit": ["402.2"],
+      "miss": ["613.7"]
     },
     "layers-honor-of-the-pure-color-changes": {
       "hit": ["613.5"],
@@ -1172,8 +1180,8 @@
       "inTopic": ["616.1", "616.1f"]
     },
     "replacement-byrke-and-branching-evolution": {
-      "hit": ["614.1a"],
-      "miss": ["122.6"]
+      "hit": ["614.1a", "122.6"],
+      "miss": []
     },
     "replacement-crafty-cutpurse-anointed-procession": {
       "hit": ["614.12"],
@@ -1256,7 +1264,7 @@
       "inTopic": ["616.1"]
     },
     "replacement-two-devour-effects-one-sacrifice": {
-      "hit": ["614.13b"],
+      "hit": ["614.13a"],
       "miss": []
     },
     "replacement-unpreventable-damage-hydra": {
@@ -1292,8 +1300,8 @@
       "miss": []
     },
     "resolution-intellect-devourer-leaves-before-resolving": {
-      "hit": ["610.3b"],
-      "miss": []
+      "hit": [],
+      "miss": ["610.3b"]
     },
     "resolution-scroll-of-isildur-illegal-target": {
       "hit": ["608.2b"],
