@@ -28,6 +28,7 @@ Do not rename package folders to encode status.
 
 | Package | Note |
 | --- | --- |
+| scheduled-data-refresh | Weekly GitHub Actions refresh of cards, prices, rulings and combos; new-rules-edition issue |
 
 ## owner-action
 
