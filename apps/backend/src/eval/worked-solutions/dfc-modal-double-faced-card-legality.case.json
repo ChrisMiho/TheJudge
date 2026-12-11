@@ -4,7 +4,7 @@
   "tier": 2,
   "review": {
     "status": "approved",
-    "reviewedOn": "2026-10-07"
+    "reviewedOn": "2026-12-11"
   },
   "cards": [
     {
@@ -22,7 +22,7 @@
     "outcome": "works",
     "shortAnswer": "Yes: to decide whether it's legal to play a modal double-faced card, consider only the face you're playing.",
     "answer": "To determine whether it is legal to play a modal double-faced card, consider only the characteristics of the face you're playing and ignore the other face's characteristics. For example, if an effect stops you from casting creature spells, you can't cast Disciple of Freyalise, but you can still play Garden of Freyalise.",
-    "decidingRuleIds": ["712.8f", "712.12"]
+    "decidingRuleIds": ["712.6e", "712.9"]
   },
   "source": {
     "authority": "wotc-card-ruling",
@@ -43,9 +43,9 @@
     "variants": []
   },
   "snapshot": {
-    "ruleIndexHash": "0201009f91facef5e4e8d2ab7e5178ad77a24dc7e8d0e6db78cf1d9313bf709d",
+    "ruleIndexHash": "1aeaa3565964024ed693785a4ec7653af4073da97aebe1ee76eb27b7343e19d2",
     "dependsOnHashes": {
-      "rules": "9f8382d038e3d6054468b32fbaf4c675ffc5bfafa84503fc22dc8b675de1575c",
+      "rules": "200459d3643509c2433a9588f5c3ca82b62f7094922f65272ebb1984b5f83686",
       "oracle": "340ff16e105e92e5ea2f02325b87ff58f7e134c7d9797549ef08b9774f5888be",
       "rulings": "025fc46ced1634c6191e4d0fcfdcc05c0e8dc3a3b854d986af9b9d596260b409"
     }

@@ -4,7 +4,7 @@
   "tier": 1,
   "review": {
     "status": "approved",
-    "reviewedOn": "2026-10-07"
+    "reviewedOn": "2026-12-11"
   },
   "cards": [
     {
@@ -24,9 +24,9 @@
   "question": "Cytoshape makes Kruin Outlaw a copy of Elite Vanguard, a 2/1 Human Soldier creature, until end of turn, and then I cast Moonmist, which transforms all Humans. Does the copy transform?",
   "expected": {
     "outcome": "works",
-    "shortAnswer": "Yes: because it is a double-faced card it transforms, but it is still a copy of Elite Vanguard that turn.",
-    "answer": "A player casts Cytoshape, causing a Kruin Outlaw (the front face of a double-faced card) to become a copy of Elite Vanguard (a 2/1 Human Soldier creature) until end of turn. The player then casts Moonmist, which reads, in part, “Transform all Humans.” Because the copy of Elite Vanguard is a double-faced card, it will transform. The resulting permanent will have its back face up, but it will still be a copy of Elite Vanguard that turn.",
-    "decidingRuleIds": ["712.9"]
+    "shortAnswer": "Yes: because it is a double-faced card it transforms, but it is still a copy of Elite Vanguard until end of turn.",
+    "answer": "A player casts Cytoshape, causing a Kruin Outlaw (the front face of a double-faced card) to become a copy of Elite Vanguard (a 2/1 Human Soldier creature) until end of turn. The player then casts Moonmist, which reads, in part, “Transform all Humans.” Because the copy of Elite Vanguard is a double-faced card, it will transform. The resulting permanent will have its back face up, but it will still be a copy of Elite Vanguard until end of turn.",
+    "decidingRuleIds": ["701.27d"]
   },
   "source": {
     "authority": "wotc-comprehensive-rules",
@@ -38,8 +38,8 @@
     "retrievedOn": "2026-10-06",
     "questionAuthorship": "The question is this project's own natural-language phrasing of the scenario the cited rule's official example describes; the answer is the rule's official example text, verbatim.",
     "pool": "cr-example",
-    "ruleId": "712.9",
-    "sectionTitle": "Double-Faced Cards"
+    "ruleId": "701.27d",
+    "sectionTitle": "Keyword Actions"
   },
   "layers": {
     "requiredFacts": [],
@@ -47,9 +47,9 @@
     "variants": []
   },
   "snapshot": {
-    "ruleIndexHash": "0201009f91facef5e4e8d2ab7e5178ad77a24dc7e8d0e6db78cf1d9313bf709d",
+    "ruleIndexHash": "1aeaa3565964024ed693785a4ec7653af4073da97aebe1ee76eb27b7343e19d2",
     "dependsOnHashes": {
-      "rules": "b5058bbb4e6f1411745cc092d1e2950176706595ac3d327eb9de47dcd28327e2",
+      "rules": "b6a042af25c39c16ff2dbedc3069c8e5fcd486d69938a7c4e804e99030f55545",
       "oracle": "b56e062f0f90d77c02afa5f74b8f53a3d49677fceffb6854156ae43a0504cd31",
       "rulings": "3010536bb61a341a3e8df8053813ffb497341c54d90050b5eb2937901fa358c9"
     }

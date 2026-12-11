@@ -4,7 +4,7 @@
   "tier": 2,
   "review": {
     "status": "approved",
-    "reviewedOn": "2026-10-07"
+    "reviewedOn": "2026-12-11"
   },
   "cards": [
     {
@@ -39,9 +39,9 @@
     "variants": []
   },
   "snapshot": {
-    "ruleIndexHash": "0201009f91facef5e4e8d2ab7e5178ad77a24dc7e8d0e6db78cf1d9313bf709d",
+    "ruleIndexHash": "1aeaa3565964024ed693785a4ec7653af4073da97aebe1ee76eb27b7343e19d2",
     "dependsOnHashes": {
-      "rules": "798de8776b9611e46a4632d2d853cd0815b42595fa0e602b9ff3c6667b1de195",
+      "rules": "29329037eba52da752b16999e5c6e858ec69dc2d417fa77ebd1b1e60c028ae6a",
       "oracle": "f95d69131a85dcbcf4cb13ee8e3684f21cce6c03bc616940c9851b479905fa7f",
       "rulings": "bbfb263e35805cfc5ed5d5b375071276d6f124497fb7d893f6d9379135c89e35"
     }

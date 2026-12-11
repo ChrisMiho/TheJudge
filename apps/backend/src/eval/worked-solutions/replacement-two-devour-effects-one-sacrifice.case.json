@@ -4,7 +4,7 @@
   "tier": 1,
   "review": {
     "status": "approved",
-    "reviewedOn": "2026-10-07"
+    "reviewedOn": "2026-12-11"
   },
   "cards": [
     {
@@ -18,7 +18,7 @@
     "outcome": "does-not-work",
     "shortAnswer": "No: you can sacrifice the Bear when applying one of the devour effects, but not both.",
     "answer": "Jund (a plane card) says, “Whenever a player casts a black, red, or green creature spell, it gains devour 5.” A player controls Runeclaw Bear and casts Thunder-Thrash Elder, a red creature spell with devour 3. As Thunder-Thrash Elder enters the battlefield, its controller can choose to sacrifice Runeclaw Bear when applying the devour 3 effect or when applying the devour 5 effect, but not both. Thunder-Thrash Elder will enter the battlefield with zero, three, or five +1/+1 counters, depending on this choice.",
-    "decidingRuleIds": ["614.13b"]
+    "decidingRuleIds": ["614.13a"]
   },
   "source": {
     "authority": "wotc-comprehensive-rules",
@@ -30,7 +30,7 @@
     "retrievedOn": "2026-10-06",
     "questionAuthorship": "The question is this project's own natural-language phrasing of the scenario the cited rule's official example describes; the answer is the rule's official example text, verbatim.",
     "pool": "cr-example",
-    "ruleId": "614.13b",
+    "ruleId": "614.13a",
     "sectionTitle": "Replacement Effects"
   },
   "layers": {
@@ -39,9 +39,9 @@
     "variants": []
   },
   "snapshot": {
-    "ruleIndexHash": "0201009f91facef5e4e8d2ab7e5178ad77a24dc7e8d0e6db78cf1d9313bf709d",
+    "ruleIndexHash": "1aeaa3565964024ed693785a4ec7653af4073da97aebe1ee76eb27b7343e19d2",
     "dependsOnHashes": {
-      "rules": "c26d33aef53d5f49a30fa40360cb3f75ee1efaa0893e8c60e01d3b814ad1328c",
+      "rules": "fc028fd97c9ad120410258ad0bee85767149967e02804f697a2c173e1ec12b23",
       "oracle": "69b03f3673a8bfa5f6e7b2aeb471df10116e65cb1babe374683795efcb73a1c8",
       "rulings": "cbe7e533bac2656d6e363681788b93c9c26655d6b5ff90c6fdca604cc79927ad"
     }

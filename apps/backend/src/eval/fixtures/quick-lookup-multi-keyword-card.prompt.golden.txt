@@ -81,7 +81,7 @@ Turn Structure › Combat Phase
 
 Turn Structure › Combat Damage Step
 510.1 … A player assigns a creature’s combat damage according to the following rules:
-510.1e Once a player has assigned combat damage from each attacking or blocking creature they control, the total damage assignment (not solely the damage assignment of any individual attacking or blocking creature) is checked to see if it complies with the above rules. If it doesn’t, the combat damage assignment is illegal; the game returns to the moment before that player began to assign combat damage. (See rule 733, “Handling Illegal Actions.”)
+510.1e Once a player has assigned combat damage from each attacking or blocking creature they control, the total damage assignment (not solely the damage assignment of any individual attacking or blocking creature) is checked to see if it complies with the above rules. If it doesn’t, the combat damage assignment is illegal; the game returns to the moment before that player began to assign combat damage. (See rule 734, “Handling Illegal Actions.”)
 
 Spells, Abilities, and Effects › Activating Activated Abilities
 602.5 … A player can’t begin to activate an ability that’s prohibited from being activated.

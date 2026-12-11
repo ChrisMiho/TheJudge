@@ -4,7 +4,7 @@
   "tier": 1,
   "review": {
     "status": "approved",
-    "reviewedOn": "2026-10-07"
+    "reviewedOn": "2026-12-11"
   },
   "cards": [
     {
@@ -17,8 +17,8 @@
   "expected": {
     "outcome": "works",
     "shortAnswer": "Yes: Ironfang continues to get +2/+2 until end of turn.",
-    "answer": "An effect gives Village Ironsmith (the front face of a double-faced card) +2/+2 until end of turn and then Village Ironsmith transforms into Ironfang. Ironfang will continue to get +2/+2 until end of turn.",
-    "decidingRuleIds": ["712.18"]
+    "answer": "An effect gives Village Ironsmith (the front face of a double-faced card) +2/+2 until end of turn. If Village Ironsmith transforms into Ironfang that turn, Ironfang will continue to get +2/+2 until end of turn.",
+    "decidingRuleIds": ["701.27c"]
   },
   "source": {
     "authority": "wotc-comprehensive-rules",
@@ -30,8 +30,8 @@
     "retrievedOn": "2026-10-06",
     "questionAuthorship": "The question is this project's own natural-language phrasing of the scenario the cited rule's official example describes; the answer is the rule's official example text, verbatim.",
     "pool": "cr-example",
-    "ruleId": "712.18",
-    "sectionTitle": "Double-Faced Cards"
+    "ruleId": "701.27c",
+    "sectionTitle": "Keyword Actions"
   },
   "layers": {
     "requiredFacts": [],
@@ -39,9 +39,9 @@
     "variants": []
   },
   "snapshot": {
-    "ruleIndexHash": "0201009f91facef5e4e8d2ab7e5178ad77a24dc7e8d0e6db78cf1d9313bf709d",
+    "ruleIndexHash": "1aeaa3565964024ed693785a4ec7653af4073da97aebe1ee76eb27b7343e19d2",
     "dependsOnHashes": {
-      "rules": "d8b6b0cf1be55b3e5a9c2605ab814b6b741f068bbb5423587815a8129722f53e",
+      "rules": "0fea41d1cb9d41a0f8cda546a705c871e8e225135e23e8b3d5fc3238af7a52ed",
       "oracle": "2fdd9a6d9c465d1b27962c40a0f1639e555daae804caaf414da09a029e267fa9",
       "rulings": "9ef236dbb617041a45fd8a0256d3d44b08bada6bef65a80aa20f0d3dcfb65169"
     }

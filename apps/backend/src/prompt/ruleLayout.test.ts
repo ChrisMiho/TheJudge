@@ -26,12 +26,12 @@ const layout = (supplemental: RetrievedGameRule[], extra: Partial<Parameters<typ
 
 describe("REQ-239 excerpt order, groups and labels", () => {
   it("prints the excerpts in rule-book order, not score order", () => {
-    const text = layout(picked("703.4p", "514.3", "514.1", "724.1f")).supplementalRulesSection;
+    const text = layout(picked("703.4p", "514.3", "514.1", "725.1f")).supplementalRulesSection;
     const at = (id: string) => text.indexOf(`\n${id}`);
     expect(at("514.1")).toBeGreaterThan(0);
     expect(at("514.1")).toBeLessThan(at("514.3"));
     expect(at("514.3")).toBeLessThan(at("703.4p"));
-    expect(at("703.4p")).toBeLessThan(at("724.1f"));
+    expect(at("703.4p")).toBeLessThan(at("725.1f"));
   });
 
   it("groups rules sharing a three-digit section under '<part title> › <section title>'", () => {

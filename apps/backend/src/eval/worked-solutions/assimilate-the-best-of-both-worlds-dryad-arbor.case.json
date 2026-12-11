@@ -1,0 +1,54 @@
+{
+  "id": "assimilate-the-best-of-both-worlds-dryad-arbor",
+  "formatVersion": 2,
+  "tier": 2,
+  "review": {
+    "status": "draft",
+    "reviewedOn": null
+  },
+  "cards": [
+    {
+      "oracleId": "a53d9c36-a033-450b-a095-7645876c9ef3",
+      "name": "The Best of Both Worlds"
+    },
+    {
+      "oracleId": "e996cd67-739c-40f4-b276-0042acf26c71",
+      "name": "Dryad Arbor"
+    }
+  ],
+  "gameState": null,
+  "question": "The first chapter of The Best of Both Worlds assimilates my opponent's Dryad Arbor, so it becomes a Borg artifact creature. Is it still a land, and is it still a Forest?",
+  "expected": {
+    "outcome": "works",
+    "shortAnswer": "Yes: it loses only its other creature types, so Dryad Arbor becomes an Artifact Land Creature – Forest Borg.",
+    "answer": "The assimilated creature or creature card loses any other creature types it has, but it keeps any other supertypes, types, and subtypes it has. For example, if a Dryad Arbor (a Land Creature – Forest Dryad) is assimilated, it will be an Artifact Land Creature – Forest Borg.",
+    "decidingRuleIds": ["701.72a"]
+  },
+  "source": {
+    "authority": "wotc-card-ruling",
+    "pool": "mechanic",
+    "type": "Official WotC card ruling",
+    "publisher": "Wizards of the Coast",
+    "cardName": "The Best of Both Worlds",
+    "oracleId": "a53d9c36-a033-450b-a095-7645876c9ef3",
+    "rulingDate": "2026-10-07",
+    "committedDataPath": "apps/backend/data/cardRulingsByOracleId.json.br",
+    "license": "Reproduced from the official Wizards of the Coast card-ruling text distributed for use by Magic: The Gathering tools and reference sites; this project already commits and serves this exact rulings corpus in production (see committedDataPath) as its card-ruling retrieval source.",
+    "retrievedOn": "2026-12-11",
+    "questionAuthorship": "The question is this project's own natural-language phrasing of a scenario the cited card's official ruling directly answers; the answer is the ruling's text, verbatim."
+  },
+  "layers": {
+    "requiredFacts": [],
+    "irrelevantFacts": [],
+    "variants": []
+  },
+  "snapshot": {
+    "ruleIndexHash": "1aeaa3565964024ed693785a4ec7653af4073da97aebe1ee76eb27b7343e19d2",
+    "dependsOnHashes": {
+      "rules": "9aa60a3e40d42bb62e9badb528cff849bae8d3aa8e21cef31a050129b3c16280",
+      "oracle": "3e1e5c98b895b3cafa1f9399f10caf6495a578394879135dcc38a68b9e3bcf1a",
+      "rulings": "1b0b82befabd8a52d278a1db53d9af726ca3498a6a8ed336a32ff231086d8cac"
+    }
+  },
+  "whyHard": "Players read 'it's a Borg artifact creature' as replacing everything the permanent was, but only its other creature types go away; its land type and land subtype stay."
+}
