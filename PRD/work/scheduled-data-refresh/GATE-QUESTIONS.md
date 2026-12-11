@@ -155,8 +155,8 @@ occurs four times in the file, and the one that changes is under
  ### Artifact builders
 ```
 
-- Verdict:
-- Reason:
+- Verdict: accept
+- Reason: Owner accepted in session, 2026-12-11.
 
 ## REQ-252 — a new Comprehensive Rules edition opens one GitHub issue
 
@@ -210,8 +210,8 @@ REQ-251 block above.
 +  - the file-name date is used, not the rules text, because the scheduled run never downloads the rules files; if a file-name date ever differs from the "effective as of" date the rules build records in `gameRulesBookMeta.json`, the worst case is one extra issue for that edition (titles dedupe), never a repeat
 ```
 
-- Verdict:
-- Reason:
+- Verdict: accept
+- Reason: Owner accepted in session, 2026-12-11, after asking whether a new edition should start a rules refresh instead; issue only.
 
 ## REQ-253 — the weekly pull request may merge itself, behind a switch that ships off
 
@@ -278,8 +278,8 @@ REQ-252 block above.
 +  - default at launch: off, decided at the `scheduled-data-refresh` define gate; the owner turns it on by setting the variable once the first scheduled pull requests have looked right
 ```
 
-- Verdict:
-- Reason:
+- Verdict: edit
+- Reason: On from day one: the self-merge is built as proposed, but the default at launch is on. Setting DATA_REFRESH_AUTO_MERGE to true joins the owner's post-merge steps. Owner answered in session, 2026-12-11.
 
 ## REQ-195 — your local refresh command stays as it is; the "never on a timer" rule goes
 
@@ -371,8 +371,8 @@ Proposed diff — `PRD/sections/functional-requirements.md`, `### REQ-195`
 +    session with this local command, cued by REQ-252's new-edition issue
 ```
 
-- Verdict:
-- Reason:
+- Verdict: accept
+- Reason: Owner accepted in session, 2026-12-11.
 
 ## REQ-196 — the combo shortcut is unchanged; the wording admits the weekly job
 
@@ -419,8 +419,8 @@ Proposed diff — `PRD/sections/functional-requirements.md`, `### REQ-196`
 +  - REQ-251 (the weekly scheduled cards-only run, where the gate also runs)
 ```
 
-- Verdict:
-- Reason:
+- Verdict: accept
+- Reason: Owner accepted in session, 2026-12-11.
 
 ## REQ-093 — the combo download may also be approved by the weekly job
 
@@ -486,8 +486,8 @@ And its `- Backed by:` line (line 461):
 +- Backed by: DEC-116, DEC-162, REQ-093, REQ-251
 ```
 
-- Verdict:
-- Reason:
+- Verdict: accept
+- Reason: Owner accepted in session, 2026-12-11.
 
 ## REQ-066 — prices: "no scheduled refresh" becomes "no runtime refresh"
 
@@ -524,8 +524,8 @@ first Constraints item (line 1574):
 The anchor line `  - REQ-175` occurs more than once in the file; this one is
 the line directly above `  - data pipeline (\`scripts/\`)` inside REQ-066.
 
-- Verdict:
-- Reason:
+- Verdict: accept
+- Reason: Owner accepted in session, 2026-12-11.
 
 ## NFR-013 — prices stay a snapshot, now refreshed weekly at build time
 
@@ -671,8 +671,8 @@ Same file, `## Where it comes from and how it is built` (lines 52–59):
 +  runtime still reads only the committed artifact (DEC-088, NFR-013).
 ```
 
-- Verdict:
-- Reason:
+- Verdict: accept
+- Reason: Owner accepted in session, 2026-12-11.
 
 ## Blocker questions
 
