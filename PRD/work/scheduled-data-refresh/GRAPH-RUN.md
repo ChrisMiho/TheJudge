@@ -6,7 +6,7 @@
 - Autonomous base: `origin/thejudge-auto/scheduled-data-refresh`
 - Worktree: `/Users/chrismiho/Coding/Projects/TheJudge/.worktrees/kickoff-scheduled-data-refresh`
 - Staging: `/Users/chrismiho/Coding/Projects/TheJudge/.worktrees/.graph-intake/graph-20261211-172626/`
-- Current node: `define`
+- Current node: `gate-qc`
 - Next action: `/graph-kickoff PRD/work/scheduled-data-refresh/`
 
 ## Node ledger
@@ -15,6 +15,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | preflight | haiku | ok | `0 → 8` | branch `thejudge-auto/scheduled-data-refresh` pushed from `.worktrees/kickoff-scheduled-data-refresh` at `d17a91fe`; lock `.worktrees/.graph-run.lock` holds this run id; both canaries denied; launch checkout still on `main`, untouched | 2026-12-11 |
 | 2 | shape | sonnet | ok | `0 → 14` | commits `603b39bf` (intake staged verbatim, `cmp` identical to the source brief) and `8fb7f219` (`IDEA.md`, `README.md`, `STATUS.ideation`, board row); two `## Prior run` lines | 2026-12-11 |
+| 3 | define | opus | ok | `0 → 68` | commits `c5a98e82`, `cf8e3840`: `DESIGN-BRIEF.md` (506 lines), `GATE-QUESTIONS.md` with eight verdict slots (REQ-251, REQ-252, REQ-253 new; REQ-195, REQ-196, REQ-093, REQ-066, NFR-013 amended), no blocker question; `STATUS.refined`; `git diff --stat d17a91fe HEAD` touches only `PRD/work/`; product-truth proposal present, so the run gates | 2026-12-11 |
 
 ## Open gate
 
@@ -99,6 +100,29 @@ Mechanics:
 - Owner-facing text follows `PRD/instructions/plain-language-standard.md`: lead with what a player or the owner experiences, define a term the first time it appears, and inline the substance of any `REQ` you cite.
 
 Return on the first line `ok` or `failed`. Then list: every file you created or changed, the `STATUS.*` marker now in the package, the commit hash(es), every stable ID that has a block in `GATE-QUESTIONS.md`, any blocker question, and anything you could not settle.
+
+### gate-qc
+
+Working directory: /Users/chrismiho/Coding/Projects/TheJudge/.worktrees/kickoff-scheduled-data-refresh
+
+graph is controlling. You are node 4 (`gate-qc`), attempt 1, of graph run `graph-20261211-172626`. Run the `thejudge-quality-check` skill in its graph-controlled mode: read `/Users/chrismiho/Coding/Projects/TheJudge/.worktrees/kickoff-scheduled-data-refresh/.claude/skills/thejudge-quality-check/SKILL.md` in full (and its reference file if it has one) and follow it for the package `PRD/work/scheduled-data-refresh/`.
+
+Everything you read lives under the working directory above, a git worktree on branch `thejudge-auto/scheduled-data-refresh`. Start every Bash call with `cd /Users/chrismiho/Coding/Projects/TheJudge/.worktrees/kickoff-scheduled-data-refresh &&`. Never write to the launch checkout at `/Users/chrismiho/Coding/Projects/TheJudge/PRD/` or anywhere else outside the working directory.
+
+Grade `PRD/work/scheduled-data-refresh/DESIGN-BRIEF.md` for PRD alignment and agent-readiness, read together with `PRD/work/scheduled-data-refresh/GATE-QUESTIONS.md`. Refinement proposes product truth in `GATE-QUESTIONS.md` and never writes `PRD/sections/`, so the proposed requirement text lives in that file, not in the live sections; an ID that exists only in the proposal (REQ-251, REQ-252, REQ-253) is not a missing-reference finding. The owner's verdict slots are blank on purpose and are not a finding either.
+
+Rules for this node:
+- Produce a PASS or FAIL verdict with the complete findings list. Never produce a GAMEPLAN or slice docs.
+- Do not edit `DESIGN-BRIEF.md`, `GATE-QUESTIONS.md`, `GRAPH-RUN.md`, the package `README.md`, or `PRD/sections/`. The driver records your verdict in the README. If the skill tells you to set a `STATUS.*` marker on FAIL, do that and move the board row in `PRD/work/STATUS.md` fully; on PASS leave the marker as it is.
+- Spot-check the brief's factual claims against the code it names (`scripts/refresh-and-open-pr.mjs`, `scripts/refresh-scryfall-data.mjs`, `.github/workflows/quality-check.yml`, `package.json`) by reading. Never run `npm run data:refresh`, `npm run data:refresh-pr`, any benchmark, or any network download.
+- Verify directly: spawn no subagents and no forks, do not sleep or poll, and stay well under 60 tool calls. If you do write a prompt for anyone, copy the `Working directory:` line above into it unchanged.
+
+Mechanics:
+- Change files only with the Write and Edit tools. Never use a heredoc or `sed -i` in Bash.
+- Run git as short, separate calls: `git add <explicit path>`, then `git commit -m '...'`. Stage explicit paths only. Do not push.
+- Ask the user nothing.
+
+Return on the first line `PASS` or `FAIL`. Then the complete findings list (each with its severity and the passage it refers to), any file you changed, and any commit hash.
 
 ## Instruction ledger
 
