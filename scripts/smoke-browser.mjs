@@ -435,7 +435,8 @@ async function tradeAddSolRing(page) {
   await page.getByRole("button", { name: "Add card", exact: true }).first().click();
   await page.getByRole("textbox", { name: "Side A card search" }).fill("Sol Ring");
   await page.getByRole("button", { name: "Sol Ring", exact: true }).first().click();
-  await page.getByRole("button", { name: /nonfoil$/ }).first().click();
+  // The newest printing can be listed before it has a price ("— no price"), so take the first priced one.
+  await page.getByRole("button", { name: /nonfoil$/ }).filter({ hasText: "$" }).first().click();
   // A total above $0.00, never an exact price.
   const total = page.getByLabel("Side A total", { exact: true });
   await total.waitFor({ state: "visible" });
