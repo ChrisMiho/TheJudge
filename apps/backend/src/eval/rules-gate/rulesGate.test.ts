@@ -277,7 +277,8 @@ describe("Backend - Eval - offline prompt gate (REQ-222)", () => {
         // topic carries (18); REQ-242 (topics chosen by wording, not zone presence) keeps the layers-order topic for the
         // two layer twins through the type-setting concept-map entry (REQ-234), so the count stays 18.
         expect(withTopic.length).toBe(18);
-        expect(Object.values(baseline.cases).filter((entry) => entry.miss.length === 0).length).toBe(378);
+        // 378 before the 2026-12-11 data refresh: two new-mechanic drafts and one new hit, less the two accepted losses.
+        expect(Object.values(baseline.cases).filter((entry) => entry.miss.length === 0).length).toBe(379);
       });
     });
 
