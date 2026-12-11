@@ -18,6 +18,7 @@ Do not rename package folders to encode status.
 
 | Package | Note |
 | --- | --- |
+| scheduled-data-refresh | Weekly GitHub Actions refresh of cards, prices, rulings and combos; new-rules-edition issue; self-merge switch ships off (REQ-251–253) |
 
 ## refining
 
@@ -28,7 +29,6 @@ Do not rename package folders to encode status.
 
 | Package | Note |
 | --- | --- |
-| scheduled-data-refresh | Weekly GitHub Actions refresh of cards, prices, rulings and combos; new-rules-edition issue |
 
 ## owner-action
 
